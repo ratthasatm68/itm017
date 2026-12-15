@@ -158,9 +158,9 @@ fatal: not a git repository (or any of the parent directories): .git
 
 | อาการ | สาเหตุ | วิธีแก้ (บรรทัดที่แก้) |
 |-------|--------|------------------------|
-| Parse error             | ... | ... |
-| ภาษาไทยเพี้ยน           | ... | ... |
-| เวลาไม่ตรงกับเวลาไทย    | ... | ... |
+| Parse error             | ใส่ ; ไม่ครบ  | ทุกบรรทัดที่ต้องใส่ |
+| ภาษาไทยเพี้ยน           | เปลี่ยน HTML เป็น lang="th" | 10 |
+| เวลาไม่ตรงกับเวลาไทย    | เปลี่ยน d/m/y เป็น d/m/Y | 4 |
 
 ### 5.2 สินค้าแนะนำที่เพิ่ม
 
@@ -170,15 +170,21 @@ fatal: not a git repository (or any of the parent directories): .git
 ส่วนของโค้ดที่เพิ่ม:
 
 ```php
-// วางเฉพาะส่วนที่เพิ่มหรือแก้ ไม่ต้องวางทั้งไฟล์
+$featured = 'อเมริกาโน่';
+$price = 60;
+<p>
+    สินค้าแนะนำ <?= htmlspecialchars($featured) ?>
+    ราคา <?= $price ?> บาท
+</p>
+
 ```
 
 ### 5.3 ผลลัพธ์
 
-![หน้า shop.php ที่แสดงผลถูกต้อง](images/p5-shop.png)
+![หน้า shop.php ที่แสดงผลถูกต้อง](e.png)
 
-- [ ] View page source แล้วไม่พบโค้ด PHP
-- [ ] commit และ push shop.php ขึ้น Repository แล้ว
+- [ผ่าน] View page source แล้วไม่พบโค้ด PHP
+- [ผ่าน] commit และ push shop.php ขึ้น Repository แล้ว
 
 ---
 
@@ -188,6 +194,6 @@ fatal: not a git repository (or any of the parent directories): .git
 
 | ปัญหา | เครื่องมือ | ใช้ช่วยเรื่องใด | สิ่งที่ตรวจหรือแก้เอง |
 |-------|-----------|----------------|----------------------|
-| ...   | ...       | ...            | ...                  |
+| ไม่มี   | GPT AI  | ช่วยในเรื่องที่ไม่เข้าใจหลายอย่าง | มีบ้างแต่ไม่มากตอนนี้เข้าใจในงานแล้ว  |
 
 ทดสอบ GitHub
